@@ -12,9 +12,9 @@ Each cycle:
 2. Send product choices and underlying scope expansion to the user; hold dependent fixes while independent work continues.
 3. Apply the smallest confirmed in-scope correction, choosing worthwhile tests before TDD, then verify the mechanism and affected consumers.
 4. Invalidate affected checks/review evidence and assign updated snapshots for rechecks. Preserve independent discovery; fix verifiers can receive finding context.
-5. Finish with a fresh integrated review of the complete approved target. Obtain required results or account for incomplete assignments. Subsequent patches require renewed affected verification.
+5. Check the integrated diff for interactions and cumulative complexity. Reuse valid evidence for unchanged areas and look for safeguards the fixes made redundant. Obtain required results or account for incomplete assignments. Subsequent patches require renewed affected verification.
 
-Review-only cycles omit application fixes. Verify-fixes runs distinguish replaying supplied findings from whole-target coverage. Recursion is bounded repetition, not unlimited descendants or an obligation to invent issues. When findings widen the work or another wave offers little value, ask whether to extend, narrow, or split it.
+Review-only cycles omit application fixes. Verify-fixes runs distinguish replaying supplied findings from whole-target coverage. When findings widen the work, ask whether to extend, narrow, or split it. In review-and-fix mode, stop when authorized fixes are verified and remaining tradeoffs are accepted, subject to the approved stopping conditions.
 
 ## Limits and resources
 

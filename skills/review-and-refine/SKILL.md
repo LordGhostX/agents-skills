@@ -5,7 +5,7 @@ description: Coordinate independent reviewers for branches, commits, PRs, workin
 
 # Review and Refine
 
-Review intended behavior, connected callers, code readability, and unnecessary complexity thoroughly. Return all actionable findings within the approved coverage, without a finding quota, needless verbosity, or a promise that one pass finds every defect. The coordinator owns decisions and application edits; reviewers investigate independently.
+Review intended behavior, connected callers, and code readability thoroughly. Look for overengineering in the original change and in the review fixes. Return all actionable findings within the approved coverage, without a finding quota, needless verbosity, or a promise that one pass finds every defect. The coordinator owns decisions and application edits. Reviewers investigate independently.
 
 ## Preliminary scan and approval
 
@@ -42,11 +42,11 @@ Prefer fresh reviewer contexts for independent discovery when available. Give fi
 
 ## Triage and scope
 
-Require a concrete trigger, expected/actual result, consequence, location/version, and decisive source evidence or reproduction. Keep validation gaps explicit; neither consensus nor passing tests proves correctness. Check each finding against the current working copy and deduplicate by root cause while retaining distinct consequences.
+Require a concrete trigger in a supported flow, expected and actual results, who or what is affected, location/version, and decisive source evidence or reproduction. Keep validation gaps explicit; neither consensus nor passing tests proves correctness. Check each finding against the current working copy and deduplicate by root cause while retaining distinct consequences.
 
 Distinguish introduced regressions, pre-existing weaknesses newly exposed by the target, unrelated existing defects, product decisions, accepted tradeoffs, rejected claims, and unconfirmed concerns. Old lines can cause new regressions; severity and certainty remain separate.
 
-Ask before product choices or expansion into underlying issues. Explain the relationship, realistic failure, smallest fix, risk, and deferral option. Hold dependent fixes while continuing independent authorized work. Do not repeatedly reopen accepted tradeoffs or unchanged rejected claims; new evidence can justify reconsideration.
+Before choosing a fix, weigh realistic likelihood and impact against the cost of the smallest complete correction and the complexity it adds to the combined diff. Ask before product choices or expansion into underlying issues. Explain what breaks, what the fix costs, and the consequence of keeping current behavior. Record that consequence when a tradeoff is accepted. Hold dependent fixes while continuing independent authorized work. Do not repeatedly reopen accepted tradeoffs or unchanged rejected claims; new evidence can justify reconsideration.
 
 Keep stable finding IDs, affected versions, evidence, and dispositions: confirmed, needs decision, deferred, rejected, superseded, fixed, verified. Long runs need a compact resumable record outside reviewed source; short runs can use the conversation. No credentials, raw sessions, or reporting framework.
 
@@ -64,7 +64,7 @@ Propose relevant installed companion skills during the scan and load only needed
 
 Read [Iteration](references/iteration.md) before repeated waves, continuous fixes, or long runs. Reviewers need stable snapshots and assigned resources while the coordinator fixes; never silently stage, commit, reset, or discard user work to create snapshots. If isolation is inadequate, propose batched execution.
 
-Plan independent discovery, authorized fix/recheck cycles, and a fresh integrated review of the complete target by someone who did not implement the fixes. Narrow fix verification is insufficient. Recheck affected evidence after subsequent patches, within approved limits.
+Plan independent discovery and authorized fix/recheck cycles. Give each follow-up wave a concrete question based on meaningful changes, unresolved findings, or gaps in evidence. Verify fixes independently against affected callers and behavior. Review the integrated diff for interactions and safeguards that can be removed. Use a fresh whole-target round when cross-cutting changes or coverage gaps warrant it. Recheck affected evidence after subsequent patches, within approved limits.
 
 Read [Goal mode](references/goal-mode.md) when explicitly requested or an applicable goal is active. Do not create or replace goals implicitly. Goal mode preserves the same approval and scope boundaries.
 
