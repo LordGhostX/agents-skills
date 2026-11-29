@@ -20,7 +20,7 @@ Choose from the user's authorization:
 | Mode | Behavior |
 | --- | --- |
 | Review only | Investigate and report without application changes. Default for review requests. |
-| Review and fix | Fix confirmed in-scope issues and verify independently. |
+| Review and fix | Apply fixes selected in triage and verify independently. |
 | Verify fixes | Recheck supplied findings and affected behavior; editing needs separate authorization. |
 
 Review-and-fix cadence can be **batched** or **continuous** as findings arrive. Review-only runs may also repeat discovery.
@@ -46,7 +46,9 @@ Require a concrete trigger in a supported flow, expected and actual results, who
 
 Distinguish introduced regressions, pre-existing weaknesses newly exposed by the target, unrelated existing defects, product decisions, accepted tradeoffs, rejected claims, and unconfirmed concerns. Old lines can cause new regressions; severity and certainty remain separate.
 
-Before choosing a fix, weigh realistic likelihood and impact against the cost of the smallest complete correction and the complexity it adds to the combined diff. Ask before product choices or expansion into underlying issues. Explain what breaks, what the fix costs, and the consequence of keeping current behavior. Record that consequence when a tradeoff is accepted. Hold dependent fixes while continuing independent authorized work. Do not repeatedly reopen accepted tradeoffs or unchanged rejected claims; new evidence can justify reconsideration.
+Fix a confirmed finding now when its consequence matters for the current change and the smallest complete correction is proportionate and within the approved scope. Weigh what happens if it stays, including concrete maintenance costs, against the cost of the fix and the complexity it adds to the combined diff. Consider both likelihood and impact. A rare failure can warrant action if its consequence is serious.
+
+Record a confirmed issue as a follow-up when it is worth addressing and can safely wait for separate work. State why it can wait and what waiting costs. Keep preferences and unconfirmed concerns out of the fix list. Ask before making product choices or expanding scope, and raise material risks that cannot safely wait as decisions. Record the consequence of accepted tradeoffs. Hold dependent fixes while continuing independent authorized work. Revisit accepted tradeoffs or rejected claims when new evidence changes the assessment.
 
 Keep stable finding IDs, affected versions, evidence, and dispositions: confirmed, needs decision, deferred, rejected, superseded, fixed, verified. Long runs need a compact resumable record outside reviewed source; short runs can use the conversation. No credentials, raw sessions, or reporting framework.
 
