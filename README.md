@@ -1,6 +1,6 @@
 # agents-skills
 
-Personal, cross-project agent skills for Codex, Claude Code, and Antigravity. This repository is the source of truth; installed copies are generated from it.
+Personal, cross-project agent skills for Codex, Claude Code, OpenCode, and Antigravity. This repository is the source of truth; installed copies are generated from it.
 
 ## Install or refresh
 
@@ -9,8 +9,9 @@ From the repository root, run the installer for the agents you use:
 ```sh
 python3 scripts/install_skills.py                         # Codex (default)
 python3 scripts/install_skills.py --target claude         # Claude Code
+python3 scripts/install_skills.py --target opencode       # OpenCode
 python3 scripts/install_skills.py --target antigravity    # Antigravity
-python3 scripts/install_skills.py --target all            # all three
+python3 scripts/install_skills.py --target all            # all four
 ```
 
 `--target` can be repeated. Each target installs to its global skills directory:
@@ -19,13 +20,14 @@ python3 scripts/install_skills.py --target all            # all three
 | --- | --- | --- |
 | `codex` | `${CODEX_HOME:-$HOME/.codex}/skills` | `CODEX_SKILLS_DIR` |
 | `claude` | `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills` | `CLAUDE_SKILLS_DIR` |
+| `opencode` | `${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}/skills` | `OPENCODE_SKILLS_DIR` |
 | `antigravity` | `$HOME/.gemini/config/skills` | `ANTIGRAVITY_SKILLS_DIR` |
 
 Older standalone Antigravity IDE builds read `~/.gemini/antigravity/skills`; set `ANTIGRAVITY_SKILLS_DIR` to that path if yours does not pick up skills from the default.
 
 Rerun the installer after cloning, pulling, or editing skills. It replaces only same-named skill folders; deleting a source skill doesn't uninstall its copies. Target directories must be distinct from each other and the source `skills/` directory. Validation happens before copying but may leave empty destination folders. Only Codex installs include `agents/openai.yaml`.
 
-All three agents load a skill automatically when a request matches its description. You can also invoke one directly: `$skill-name` in Codex, `/skill-name` in Claude Code, or by naming the skill in an Antigravity prompt.
+All four agents load a skill automatically when a request matches its description. You can also invoke one directly: `$skill-name` in Codex, `/skill-name` in Claude Code, `@skill-name` in OpenCode, or by naming the skill in an Antigravity prompt.
 
 ## Export a transcript
 

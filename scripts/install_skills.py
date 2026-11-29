@@ -26,6 +26,12 @@ def claude_root():
     return env_path("CLAUDE_SKILLS_DIR") or home / "skills"
 
 
+def opencode_root():
+    config_home = env_path("XDG_CONFIG_HOME") or Path.home() / ".config"
+    home = env_path("OPENCODE_CONFIG_DIR") or config_home / "opencode"
+    return env_path("OPENCODE_SKILLS_DIR") or home / "skills"
+
+
 def antigravity_root():
     default = Path.home() / ".gemini" / "config" / "skills"
     return env_path("ANTIGRAVITY_SKILLS_DIR") or default
@@ -34,6 +40,7 @@ def antigravity_root():
 TARGETS = {
     "codex": codex_root,
     "claude": claude_root,
+    "opencode": opencode_root,
     "antigravity": antigravity_root,
 }
 
