@@ -72,6 +72,7 @@ These skills are maintained outside this repository and are not copied or instal
 | `prune-tests` | Finding brittle or tautological tests and removing them when cleanup is authorized. | [riffingonsoftware/agent-skills](https://github.com/riffingonsoftware/agent-skills/tree/trunk/skills/prune-tests) |
 | `security-audit` | Running a structured, source-grounded security audit. | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) |
 | `skill-shelf` | A registry of reusable agent skills (web pentesting, appsec, mobile hacking, secure code review, reporting, and more) served as plain Markdown over GitHub Pages. | [DghostNinja/Skill-Shelf](https://github.com/DghostNinja/Skill-Shelf) |
+| `healthvietnam` | Five `SKILL.md` workflows for multilingual clinical Q&A, WHO Asia-Pacific nutrition, lab interpretation, and maternal wellness backed by a zero-auth Remote MCP server (`https://healthvietnam.com/mcp`). | [healthvietnam/healthvietnam.com](https://github.com/healthvietnam/healthvietnam.com/tree/main/skills) |
 
 ## License
 
